@@ -1,0 +1,4 @@
+jdbc.url=jdbc:mysql://127.0.0.1:3306/
+jdbc.username=root
+jdbc.password=replace-with-your-local-password
+jdbc.database=javaweb_learning

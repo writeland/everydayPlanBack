@@ -12,11 +12,7 @@ public class LoginSafeDemo {
         System.out.println("请输入密码");
         String password = scan.nextLine();
 
-        String url = "jdbc:mysql://127.0.0.1:3306/javaweb_learning";
-        String user = "root";
-        String password1 = "74668961EBE675E5C62E100D6BA94F76BFCCB7418C61DCEF";
-
-        Connection connection = DriverManager. getConnection(url, user, password1);
+        Connection connection = DBUtils.getConnection();
 //        Statement statement = connection.createStatement();
 //
 //        String sql = "SELECT * FROM users WHERE username = '" + username + "' AND password = '"+ password +"'";

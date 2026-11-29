@@ -4,12 +4,9 @@ import java.sql.*;
 
 public class JdbcDemo {
     public static void main(String[] args) {
-        String url = "jdbc:mysql://127.0.0.1:3306/javaweb_learning";
-        String user = "root";
-        String password = "74668961EBE675E5C62E100D6BA94F76BFCCB7418C61DCEF";
 
         // try-with-resources 会在代码块结束时自动关闭连接
-        try (Connection connection = DriverManager.getConnection(url, user, password)) {
+        try (Connection connection = DBUtils.getConnection()) {
             Statement statement = connection.createStatement();
 
             String sql = "SELECT * FROM student";
