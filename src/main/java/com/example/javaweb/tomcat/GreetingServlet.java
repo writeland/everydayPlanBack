@@ -16,25 +16,48 @@ public class GreetingServlet extends HttpServlet {
 
         // 从请求中获取名为 name 的参数
         String name = request.getParameter("name");
-        String age = request.getParameter("age");
+        String ageText = request.getParameter("age");
         response.setContentType("text/plain;charset=UTF-8");
         // 没有提供姓名时，使用默认称呼
         if (name == null || name.isBlank()) {
             name = "同学";
         }
 
-        if (age == null || age.isBlank()) {
-//          设置状态码 400 代表请求体有误
+        response.setContentType("text/plain;charset=UTF-8");
+
+        if (name == null || name.isBlank()) {
+            name = "同学";
+        }
+
+// 第一步：检查是否提供了年龄
+        if (ageText == null || ageText.isBlank()) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             response.getWriter().write("请提供年龄");
             return;
         }
 
-        System.out.println("请求方法：" + request.getMethod());
-        System.out.println("请求路径：" + request.getRequestURI());
-        System.out.println("查询字符串：" + request.getQueryString());
+// 第二步：检查能否转换成整数
+        int age;
+        try {
+            age = Integer.parseInt(ageText);
+        } catch (NumberFormatException e) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write("年龄必须是整数");
+            return;
+        }
 
-        // 将结果写入响应
+// 第三步：检查数值范围
+        if (age < 0 || age > 120) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write("年龄必须在 0 到 120 之间");
+            return;
+        }
+
+// 所有检查通过后返回结果
         response.getWriter().write("你好，" + name + "！你的年龄是：" + age);
+
+//        System.out.println("请求方法：" + request.getMethod());
+//        System.out.println("请求路径：" + request.getRequestURI());
+//        System.out.println("查询字符串：" + request.getQueryString());
     }
 }
