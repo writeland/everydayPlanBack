@@ -17,6 +17,9 @@ public class GreetingServlet extends HttpServlet {
         // 从请求中获取名为 name 的参数
         String name = request.getParameter("name");
         String ageText = request.getParameter("age");
+//      获取同名参数的多个值
+        String[] courses = request.getParameterValues("course");
+
         response.setContentType("text/plain;charset=UTF-8");
         // 没有提供姓名时，使用默认称呼
         if (name == null || name.isBlank()) {
@@ -55,6 +58,11 @@ public class GreetingServlet extends HttpServlet {
 
 // 所有检查通过后返回结果
         response.getWriter().write("你好，" + name + "！你的年龄是：" + age);
+        if (courses != null) {
+            for (String course : courses) {
+                System.out.println("选择的课程：" + course);
+            }
+        }
 
 //        System.out.println("请求方法：" + request.getMethod());
 //        System.out.println("请求路径：" + request.getRequestURI());
