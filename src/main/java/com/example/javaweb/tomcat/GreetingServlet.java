@@ -1,5 +1,6 @@
 package com.example.javaweb.tomcat;
 
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,7 +13,7 @@ public class GreetingServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response) throws IOException {
+                         HttpServletResponse response) throws IOException, ServletException {
 
         // 从请求中获取名为 name 的参数
         String name = request.getParameter("name");
@@ -57,15 +58,34 @@ public class GreetingServlet extends HttpServlet {
         }
 
 // 所有检查通过后返回结果
-        response.getWriter().write("你好，" + name + "！你的年龄是：" + age);
-        if (courses != null) {
-            for (String course : courses) {
-                System.out.println("选择的课程：" + course);
-            }
-        }
+//        response.getWriter().write("你好，" + name + "！你的年龄是：" + age);
+//        if (courses != null) {
+//            for (String course : courses) {
+//                System.out.println("选择的课程：" + course);
+//            }
+//        }
 
 //        System.out.println("请求方法：" + request.getMethod());
 //        System.out.println("请求路径：" + request.getRequestURI());
 //        System.out.println("查询字符串：" + request.getQueryString());
+
+//        请求转发
+        String message = "你好，" + name + "！你的年龄是：" + age;
+
+// 将结果存入本次请求
+        request.setAttribute("message", message);
+
+// 在服务器内部转发给 /result
+//        request.getRequestDispatcher("/result").forward(request, response);
+// 重定向新的路径网址 会产生两次请求 同时会改变页面的路径
+//        response.sendRedirect(request.getContextPath() + "/result");
+        String encodedName = java.net.URLEncoder.encode(
+                name, java.nio.charset.StandardCharsets.UTF_8
+        );
+
+        response.sendRedirect(
+                request.getContextPath() + "/result?name=" + encodedName
+        );
+        return;
     }
 }
