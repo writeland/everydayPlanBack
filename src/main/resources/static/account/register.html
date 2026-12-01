@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>注册 | JavaWeb 学习案例</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+    <p class="eyebrow">JavaWeb 学习案例</p>
+    <h1>创建账号</h1>
+    <p class="description">填写用户名和密码，开始学习。</p>
+    <form action="/account/register" method="post">
+        <label for="username">用户名</label>
+        <input id="username" name="username" type="text" maxlength="50" autocomplete="username" required>
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required>
+        <button type="submit">注册</button>
+    </form>
+    <p class="footnote">已有账号？<a href="login.html">返回登录</a></p>
+    <p class="notice">学习进度：注册接口将在后续课程中实现。</p>
+</main>
+</body>
+</html>
