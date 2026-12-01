@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter("/profile")
+@WebFilter("/user/*")
 public class LoginFilter implements Filter {
 
     @Override

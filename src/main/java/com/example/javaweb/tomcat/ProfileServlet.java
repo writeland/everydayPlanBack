@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-@WebServlet("/profile")
+@WebServlet("/user/profile")
 public class ProfileServlet extends HttpServlet {
 
     @Override
