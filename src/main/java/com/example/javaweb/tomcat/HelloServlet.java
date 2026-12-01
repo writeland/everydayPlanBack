@@ -32,6 +32,7 @@ public class HelloServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request,
                          HttpServletResponse response) throws IOException {
         int currentCount = count.incrementAndGet();
+        System.out.println("2. HelloServlet：处理请求");
         System.out.println("请求次数：" + currentCount);
 
         response.setContentType("text/plain;charset=UTF-8");
