@@ -16,10 +16,21 @@ import java.io.IOException;
 public class LoginFilter implements Filter {
 
     @Override
+    public void init(jakarta.servlet.FilterConfig filterConfig)
+            throws ServletException {
+        System.out.println("LoginFilter 初始化");
+    }
+
+    @Override
+    public void destroy() {
+        System.out.println("LoginFilter 销毁");
+    }
+    @Override
     public void doFilter(ServletRequest request,
                          ServletResponse response,
                          FilterChain chain)
             throws IOException, ServletException {
+        System.out.println("LoginFilter 处理请求");
 
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         HttpServletResponse httpResponse = (HttpServletResponse) response;
